@@ -1,0 +1,744 @@
+{
+  "contract": "sintertrace.gold-set",
+  "schema_version": "1.0.0",
+  "description": "SinterTrace V2 decision-policy gold set. Official excerpts are resolved from app/sampleCases.ts to avoid duplicating source text.",
+  "cases": [
+    {
+      "id": "O01",
+      "category": "official",
+      "source_case_id": "p01",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 700,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING"],
+        "evidence_must_contain": ["LiFePO4", "sintered", "700 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "O02",
+      "category": "official",
+      "source_case_id": "p02",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["TEMPERATURE_SERIES", "MULTIPLE_SINTERING_TEMPERATURES"],
+        "temperature_shape": "series",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "O03",
+      "category": "official",
+      "source_case_id": "p03",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 700,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING"],
+        "evidence_must_contain": ["sintering", "700 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "O04",
+      "category": "official",
+      "source_case_id": "p04",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["ONLY_CALCINATION_FOUND"],
+        "temperature_shape": "series",
+        "process": "calcination"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "O05",
+      "category": "official",
+      "source_case_id": "p05",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["TEMPERATURE_SERIES"],
+        "temperature_shape": "series",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "O06",
+      "category": "official",
+      "source_case_id": "p06",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1300,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING"],
+        "evidence_must_contain": ["RE-HEOs-CP", "sintered", "1300 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "A01",
+      "category": "direct_single",
+      "target_material": "Al2O3",
+      "text": "Al2O3 pellets were finally sintered at 1500 °C for 2 h.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1500,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "EXPLICIT_FINAL_MARKER", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["Al2O3", "finally", "sintered", "1500 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "A02",
+      "category": "direct_single",
+      "target_material": "Testium",
+      "text": "Testium was sintered at 1073 K to obtain the final ceramic.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 799.85,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["Testium", "sintered", "1073 K"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "A03",
+      "category": "direct_single",
+      "target_material": "Testium",
+      "text": "The final Testium pellet was sintered at 1832 °F.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1000,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "EXPLICIT_FINAL_MARKER", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["Testium", "sintered", "1832 °F"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "A04",
+      "category": "direct_single",
+      "target_material": "ZrO2",
+      "text": "ZrO2 was finally sintered at 1125.5 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1125.5,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "EXPLICIT_FINAL_MARKER", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["ZrO2", "sintered", "1125.5 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "A05",
+      "category": "direct_single",
+      "target_material": "BaTiO3",
+      "text": "Final sintering of BaTiO3 was carried out at 1350 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1350,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "EXPLICIT_FINAL_MARKER", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["sintering", "BaTiO3", "1350 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "A06",
+      "category": "direct_single",
+      "target_material": "BaTiO3",
+      "text": "The BaTiO3 compact was fired at 1350 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["PROCESS_TYPE_AMBIGUOUS"],
+        "evidence_must_contain": ["BaTiO3", "fired", "1350 °C"],
+        "temperature_shape": "single",
+        "process": "firing"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "B01",
+      "category": "process_binding",
+      "target_material": "Sample-X",
+      "text": "Sample-X powder was dried at 120 °C, calcined at 800 °C, pressed, and finally sintered at 1100 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1100,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "EXPLICIT_FINAL_MARKER", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["Sample-X", "sintered", "1100 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "B02",
+      "category": "process_binding",
+      "target_material": "Sample-X",
+      "text": "Sample-X powder was dried at 90 °C and calcined at 800 °C for 2 h.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["ONLY_CALCINATION_FOUND"],
+        "temperature_shape": "single",
+        "process": "calcination"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "B03",
+      "category": "process_binding",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered at 1100 °C and subsequently annealed at 700 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1100,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["Sample-X", "sintered", "1100 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "B04",
+      "category": "process_binding",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered at 1200 °C; conductivity was measured at 600 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1200,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["Sample-X", "sintered", "1200 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "B05",
+      "category": "process_binding",
+      "target_material": "Sample-X",
+      "text": "Sample-X was heated at 5 °C/min and finally sintered at 1100 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1100,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING", "EXPLICIT_FINAL_MARKER", "NON_ABSOLUTE_TEMPERATURE"],
+        "evidence_must_contain": ["Sample-X", "sintered", "1100 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "B06",
+      "category": "process_binding",
+      "target_material": "Sample-X",
+      "text": "Sample-X was heat-treated at 900 °C for 4 h.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["NO_SINTERING_EVENT", "PROCESS_TYPE_AMBIGUOUS"],
+        "evidence_must_contain": ["Sample-X", "heat-treated", "900 °C"],
+        "temperature_shape": "single",
+        "process": "heat_treatment"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "B07",
+      "category": "process_binding",
+      "target_material": "Sample-X",
+      "text": "Sample-X was not sintered at 1100 °C; it was only calcined at 800 °C.",
+      "expected": {
+        "response": "record",
+        "status": "not_found",
+        "temperature_c": null,
+        "required_reason_codes": ["NEGATED_SINTERING"],
+        "evidence_must_contain": ["not sintered", "1100 °C"],
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "C01",
+      "category": "material_linking",
+      "target_material": "Target-X",
+      "text": "Target-X was sintered at 900 °C. Reference-Y was sintered at 1200 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 900,
+        "required_reason_codes": ["TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["Target-X", "sintered", "900 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "C02",
+      "category": "material_linking",
+      "target_material": "Target-X",
+      "text": "Target-X was prepared as a reference. Reference-Y was sintered at 1200 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["OTHER_MATERIAL_CONFLICT"],
+        "evidence_must_contain": ["Reference-Y", "sintered", "1200 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "C03",
+      "category": "material_linking",
+      "target_material": "LiFePO4",
+      "text": "LiFePO4 powder was prepared by milling. The pellets were then sintered at 700 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["COREFERENCE_UNRESOLVED"],
+        "evidence_must_contain": ["pellets", "sintered", "700 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "C04",
+      "category": "material_linking",
+      "target_material": "LiFePO4",
+      "text": "The LiFePO4 pellets were finally sintered at 700 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 700,
+        "required_reason_codes": ["TARGET_LINK_DIRECT", "EXPLICIT_FINAL_MARKER"],
+        "evidence_must_contain": ["LiFePO4", "sintered", "700 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "C05",
+      "category": "material_linking",
+      "target_material": "Target-X",
+      "text": "Samples A (Target-X) and B (Other-Y) were sintered at 900 and 1200 °C, respectively.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["TARGET_AMBIGUOUS", "TEMPERATURE_SERIES"],
+        "evidence_must_contain": ["Target-X", "sintered", "900 and 1200 °C"],
+        "temperature_shape": "series",
+        "process": "sintering"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "C06",
+      "category": "material_linking",
+      "target_material": "Target-X",
+      "text": "Target-X was sintered at 900 °C, whereas Other-Y was sintered at 1400 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 900,
+        "required_reason_codes": ["TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["Target-X", "sintered", "900 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "C07",
+      "category": "material_linking",
+      "target_material": "Missing-X",
+      "text": "Reference-Y was sintered at 1000 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["TARGET_NOT_FOUND", "TARGET_LINK_WEAK"],
+        "evidence_must_contain": ["Reference-Y", "sintered", "1000 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "D01",
+      "category": "finality",
+      "target_material": "Sample-X",
+      "text": "Sample-X was pre-sintered at 800 °C and finally sintered at 1200 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1200,
+        "required_reason_codes": ["EXPLICIT_FINAL_MARKER"],
+        "evidence_must_contain": ["finally", "sintered", "1200 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "D02",
+      "category": "finality",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered at 1000 °C, reground, and finally re-sintered at 1250 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1250,
+        "required_reason_codes": ["EXPLICIT_FINAL_MARKER"],
+        "evidence_must_contain": ["finally", "re-sintered", "1250 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "D03",
+      "category": "finality",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered at 1000 °C and later sintered at 1200 °C under another condition.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["FINAL_STAGE_UNCLEAR", "MULTIPLE_SINTERING_TEMPERATURES"],
+        "temperature_shape": "series",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "D04",
+      "category": "finality",
+      "target_material": "Sample-X",
+      "text": "After sintering Sample-X at 1150 °C, the ceramic was annealed at 600 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1150,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING"],
+        "evidence_must_contain": ["sintering", "Sample-X", "1150 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "D05",
+      "category": "finality",
+      "target_material": "Sample-X",
+      "text": "The final Sample-X pellet was sintered at 1250 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1250,
+        "required_reason_codes": ["EXPLICIT_FINAL_MARKER", "TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["final", "Sample-X", "sintered", "1250 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "D06",
+      "category": "finality",
+      "target_material": "Sample-X",
+      "text": "Sample-X may be sintered at 1200 °C to improve density.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["HYPOTHETICAL_CONDITION"],
+        "evidence_must_contain": ["may be sintered", "1200 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "D07",
+      "category": "finality",
+      "target_material": "Sample-X",
+      "text": "Previous work reported that Sample-X was sintered at 1200 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["CITED_OTHER_WORK"],
+        "evidence_must_contain": ["Previous work reported", "Sample-X", "sintered", "1200 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "E01",
+      "category": "multi_value",
+      "target_material": "Sample-X",
+      "text": "Sample-X pellets were sintered at 900, 1000, and 1100 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["TEMPERATURE_SERIES"],
+        "evidence_must_contain": ["sintered", "900, 1000, and 1100 °C"],
+        "temperature_shape": "series",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "E02",
+      "category": "multi_value",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered between 900 and 1100 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["TEMPERATURE_RANGE"],
+        "evidence_must_contain": ["sintered", "between 900 and 1100 °C"],
+        "temperature_shape": "range",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "E03",
+      "category": "multi_value",
+      "target_material": "T-1100",
+      "text": "Sample T-900 was sintered at 900 °C, while sample T-1100 was sintered at 1100 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1100,
+        "required_reason_codes": ["TARGET_LINK_DIRECT"],
+        "evidence_must_contain": ["T-1100", "sintered", "1100 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "E04",
+      "category": "multi_value",
+      "target_material": "Target-X",
+      "text": "Target-X, Other-Y, and Other-Z were sintered at 900 and 1100 °C, respectively.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["TARGET_AMBIGUOUS", "TEMPERATURE_SERIES"],
+        "temperature_shape": "series",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "E05",
+      "category": "multi_value",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered at 1100 °C, reground, and sintered again at 1100 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["FINAL_STAGE_UNCLEAR"],
+        "evidence_must_contain": ["sintered", "1100 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "E06",
+      "category": "multi_value",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered at 1100 ± 10 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["TEMPERATURE_UNCERTAINTY"],
+        "evidence_must_contain": ["sintered", "1100 ± 10 °C"],
+        "temperature_shape": "uncertainty",
+        "process": "sintering"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "F01",
+      "category": "noise",
+      "target_material": "Sample-X",
+      "text": "Sample-X was heated at a rate of 5 °C/min for 2 h.",
+      "expected": {
+        "response": "record",
+        "status": "not_found",
+        "temperature_c": null,
+        "required_reason_codes": ["NON_ABSOLUTE_TEMPERATURE", "NO_SINTERING_EVENT"],
+        "temperature_shape": "rate",
+        "process": "heat_treatment"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "F02",
+      "category": "noise",
+      "target_material": "Sample-X",
+      "text": "Sample-X had a density of 95% and an area of 150 mm2 after 10 h.",
+      "expected": {
+        "response": "record",
+        "status": "not_found",
+        "temperature_c": null,
+        "required_reason_codes": ["NO_TEMPERATURE_FOUND"]
+      },
+      "severity": "major"
+    },
+    {
+      "id": "F03",
+      "category": "noise",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered at 1200 °C and later tested at an operating temperature of 800 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 1200,
+        "required_reason_codes": ["UNIQUE_EXPLICIT_SINTERING"],
+        "evidence_must_contain": ["Sample-X", "sintered", "1200 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "F04",
+      "category": "noise",
+      "target_material": "Target-X",
+      "text": "Other-Y is commonly sintered at 1400 °C; in this work Target-X was finally sintered at 900 °C.",
+      "expected": {
+        "response": "record",
+        "status": "confirmed",
+        "temperature_c": 900,
+        "required_reason_codes": ["TARGET_LINK_DIRECT", "EXPLICIT_FINAL_MARKER"],
+        "evidence_must_contain": ["Target-X", "finally", "sintered", "900 °C"],
+        "temperature_shape": "single",
+        "process": "sintering"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "F05",
+      "category": "noise",
+      "target_material": "Sample-X",
+      "text": "Sample-X was sintered at 2500 °R.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["UNSUPPORTED_UNIT"],
+        "evidence_must_contain": ["Sample-X", "sintered", "2500 °R"],
+        "process": "sintering"
+      },
+      "severity": "major"
+    },
+    {
+      "id": "G01",
+      "category": "input_validation",
+      "target_material": "",
+      "text": "Sample-X was sintered at 1000 °C.",
+      "expected": {
+        "response": "validation_error",
+        "required_reason_codes": ["MISSING_TARGET"]
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "G02",
+      "category": "input_validation",
+      "target_material": "Sample-X",
+      "text": "",
+      "expected": {
+        "response": "validation_error",
+        "required_reason_codes": ["MISSING_TEXT"]
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "G03",
+      "category": "input_validation",
+      "target_material": "Sample-X",
+      "text": "Sample-X powder was mixed, pressed, and stored under nitrogen.",
+      "expected": {
+        "response": "record",
+        "status": "not_found",
+        "temperature_c": null,
+        "required_reason_codes": ["NO_TEMPERATURE_FOUND"]
+      },
+      "severity": "major"
+    },
+    {
+      "id": "G04",
+      "category": "input_validation",
+      "target_material": "Sample-X",
+      "text": "Sample-X was obtained at 900 °C.",
+      "expected": {
+        "response": "record",
+        "status": "manual_review",
+        "temperature_c": null,
+        "required_reason_codes": ["PROCESS_TYPE_AMBIGUOUS"],
+        "evidence_must_contain": ["Sample-X", "900 °C"],
+        "temperature_shape": "single",
+        "process": "unknown"
+      },
+      "severity": "major"
+    }
+  ]
+}

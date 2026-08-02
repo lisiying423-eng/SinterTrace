@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sintertrace.local/schema/extraction-v2.json",
+  "title": "SinterTrace extraction export",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "schemaVersion", "exportedAt", "records", "extensions"],
+  "properties": {
+    "contract": { "const": "sintertrace.extraction" },
+    "schemaVersion": { "const": "2.0.0" },
+    "exportedAt": { "type": "string", "format": "date-time" },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/extractionRecord" } },
+    "extensions": { "type": "object" }
+  },
+  "$defs": {
+    "extractionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "machine", "review", "extensions"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "machine": { "$ref": "#/$defs/machineRecord" },
+        "review": { "$ref": "#/$defs/review" },
+        "extensions": { "type": "object" }
+      }
+    },
+    "machineRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "contract", "schemaVersion", "sourceSha256", "analysis", "evidenceSpans", "decision"],
+      "properties": {
+        "ok": { "const": true },
+        "contract": { "const": "sintertrace.analysis" },
+        "schemaVersion": { "const": "2.0.0" },
+        "sourceSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "analysis": { "$ref": "#/$defs/analysis" },
+        "evidenceSpans": { "type": "array", "items": { "$ref": "#/$defs/evidenceSpan" } },
+        "decision": { "$ref": "#/$defs/decision" }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetMaterial", "text", "sentences", "clauses", "temperatureExpressions", "processMentions", "stageMentions", "materialMentions", "events"],
+      "properties": {
+        "targetMaterial": { "type": "string" },
+        "text": { "type": "string" },
+        "sentences": { "type": "array" },
+        "clauses": { "type": "array" },
+        "temperatureExpressions": { "type": "array" },
+        "processMentions": { "type": "array" },
+        "stageMentions": { "type": "array" },
+        "materialMentions": { "type": "array" },
+        "events": { "type": "array" }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "finalTemperatureC", "selectedCandidateEventId", "suggestedCandidateEventIds", "primaryEvidenceSpanIds", "evidenceStrength", "reasonCodes", "decidedBy"],
+      "properties": {
+        "status": { "enum": ["confirmed", "manual_review", "not_found"] },
+        "finalTemperatureC": { "type": ["number", "null"] },
+        "selectedCandidateEventId": { "type": ["string", "null"] },
+        "suggestedCandidateEventIds": { "type": "array", "items": { "type": "string" } },
+        "primaryEvidenceSpanIds": { "type": "array", "items": { "type": "string" } },
+        "evidenceStrength": { "enum": ["strong", "moderate", "weak", "none"] },
+        "reasonCodes": { "type": "array", "items": { "type": "string" } },
+        "decidedBy": { "const": "rules" }
+      }
+    },
+    "evidenceSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "sourceId", "span", "quoteSha256"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["material", "process", "temperature", "stage", "event_context", "unsupported_temperature"] },
+        "sourceId": { "type": ["string", "null"] },
+        "span": { "$ref": "#/$defs/textSpan" },
+        "quoteSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "textSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "quote"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 1 },
+        "quote": { "type": "string", "minLength": 1 }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "assignee", "resolution", "history"],
+      "properties": {
+        "state": { "enum": ["not_required", "queued", "in_review", "resolved"] },
+        "assignee": { "type": ["string", "null"] },
+        "resolution": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/candidateResolution" },
+            { "$ref": "#/$defs/manualResolution" },
+            { "$ref": "#/$defs/notFoundResolution" }
+          ]
+        },
+        "history": { "type": "array", "items": { "$ref": "#/$defs/history" } }
+      }
+    },
+    "candidateResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "status", "finalTemperatureC", "candidateEventId", "evidenceSpanIds", "reviewer", "resolvedAt", "note"],
+      "properties": {
+        "kind": { "const": "accepted_candidate" },
+        "status": { "const": "confirmed" },
+        "finalTemperatureC": { "type": "number" },
+        "candidateEventId": { "type": "string" },
+        "evidenceSpanIds": { "type": "array", "items": { "type": "string" } },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "manualResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "status", "finalTemperatureC", "candidateEventId", "evidenceSpanIds", "manualEvidenceSpans", "reviewer", "resolvedAt", "note"],
+      "properties": {
+        "kind": { "const": "manual_temperature" },
+        "status": { "const": "confirmed" },
+        "finalTemperatureC": { "type": "number" },
+        "candidateEventId": { "type": "null" },
+        "evidenceSpanIds": { "type": "array", "items": { "type": "string" } },
+        "manualEvidenceSpans": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidenceSpan" } },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "notFoundResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "status", "finalTemperatureC", "candidateEventId", "evidenceSpanIds", "reviewer", "resolvedAt", "note"],
+      "properties": {
+        "kind": { "const": "not_found" },
+        "status": { "const": "not_found" },
+        "finalTemperatureC": { "type": "null" },
+        "candidateEventId": { "type": "null" },
+        "evidenceSpanIds": { "type": "array", "maxItems": 0 },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "action", "from", "to", "at", "reviewer", "note"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 0 },
+        "action": { "enum": ["REQUEST_REVIEW", "CLAIM", "RELEASE", "RESOLVE_ACCEPT_CANDIDATE", "RESOLVE_MANUAL_TEMPERATURE", "RESOLVE_NOT_FOUND", "REOPEN"] },
+        "from": { "enum": ["not_required", "queued", "in_review", "resolved"] },
+        "to": { "enum": ["not_required", "queued", "in_review", "resolved"] },
+        "at": { "type": "string", "format": "date-time" },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "note": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

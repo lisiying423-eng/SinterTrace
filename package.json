@@ -1,0 +1,43 @@
+{
+  "name": "sintertrace",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "start": "vinext start",
+    "test": "node --test tests/extractor.test.ts tests/p1-events.test.ts tests/p2-decision.test.ts tests/p3-review-contract.test.ts tests/validator-v3-4-public.test.ts",
+    "test:shared": "node --test tests/shared-case-api.test.ts",
+    "test:online-contract": "node --test tests/llm-online-contract.test.ts",
+    "test:render": "node --test tests/rendered-html.test.mjs",
+    "check": "npm run test && npm run test:shared && npm run test:online-contract && npm run build && npm run test:render && npm run lint",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "next": "16.2.12",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.12",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "0.0.50",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "type": "module"
+}

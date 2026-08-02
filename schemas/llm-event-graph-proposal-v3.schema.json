@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sintertrace.local/schemas/llm-event-graph-proposal-v3.schema.json",
+  "title": "SinterTrace LLM event graph proposal v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "schemaVersion", "targetGranularity", "inventoryStatus", "temperatureMentions", "materialEntities", "materialRelations", "events"],
+  "properties": {
+    "contract": { "const": "sintertrace.event-graph-proposal" },
+    "schemaVersion": { "const": "3.0.0" },
+    "targetGranularity": { "enum": ["composition", "specimen", "named_product", "unknown"] },
+    "inventoryStatus": { "enum": ["complete", "incomplete"] },
+    "temperatureMentions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "evidenceQuote"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^t[1-9][0-9]*$" },
+          "evidenceQuote": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "materialEntities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "canonicalName", "evidenceQuotes", "relationToTarget"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^m[1-9][0-9]*$" },
+          "canonicalName": { "type": ["string", "null"] },
+          "evidenceQuotes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "relationToTarget": { "enum": ["target", "precursor_to_target", "derived_from_target", "other_material", "unclear"] }
+        }
+      }
+    },
+    "materialRelations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "leftMaterialId", "rightMaterialId", "type", "basis", "evidenceQuote", "leftQuote", "rightQuote"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^r[1-9][0-9]*$" },
+          "leftMaterialId": { "type": "string", "pattern": "^m[1-9][0-9]*$" },
+          "rightMaterialId": { "type": "string", "pattern": "^m[1-9][0-9]*$" },
+          "type": { "enum": ["explicit_parenthetical_alias", "explicit_named_as", "same_composition_form", "anaphoric_coreference", "kb_candidate"] },
+          "basis": { "enum": ["document_explicit", "deterministic_form", "model_inferred", "knowledge_base"] },
+          "evidenceQuote": { "type": "string", "minLength": 1 },
+          "leftQuote": { "type": "string", "minLength": 1 },
+          "rightQuote": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "coreEventQuote", "contextQuote", "triggerQuote", "canonicalProcessType", "relationToSintering", "assertion", "temperatureLinks", "inputMaterials", "outputMaterials"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^e[1-9][0-9]*$" },
+          "coreEventQuote": { "type": "string", "minLength": 1 },
+          "contextQuote": { "type": "string", "minLength": 1 },
+          "triggerQuote": { "type": "string", "minLength": 1 },
+          "canonicalProcessType": { "enum": ["sintering", "pre_sintering", "firing", "calcination", "annealing", "heat_treatment", "drying", "measurement", "other", "unclear"] },
+          "relationToSintering": { "enum": ["explicit_sintering", "explicit_equivalence", "contextual_candidate", "not_sintering", "unclear"] },
+          "assertion": { "enum": ["affirmed", "negated", "hypothetical", "cited", "unclear"] },
+          "temperatureLinks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["temperatureMentionId", "basis"],
+              "properties": {
+                "temperatureMentionId": { "type": "string", "pattern": "^t[1-9][0-9]*$" },
+                "basis": { "enum": ["explicit_local", "cross_sentence", "model_inferred"] }
+              }
+            }
+          },
+          "inputMaterials": { "$ref": "#/$defs/flowLinks" },
+          "outputMaterials": { "$ref": "#/$defs/flowLinks" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "flowLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["materialId", "evidenceQuote", "basis"],
+        "properties": {
+          "materialId": { "type": "string", "pattern": "^m[1-9][0-9]*$" },
+          "evidenceQuote": { "type": "string", "minLength": 1 },
+          "basis": { "enum": ["explicit_local", "explicit_coreference", "process_continuity", "unclear"] }
+        }
+      }
+    }
+  }
+}
